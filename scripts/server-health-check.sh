@@ -1,41 +1,38 @@
 #!/bin/bash
 
-#Linux Server Health Check Script
-#Project : AWS EC2 Linux Web Server Administration
+echo "================================"
+echo "      SERVER HEALTH REPORT"
+echo "================================"
 
-echo "========================================"
-echo " LINUX SERVER HEALTH CHECK"
-echo "========================================"
-
-echo
-echo "1.HOSTNAME"
+echo ""
+echo "Hostname:"
 hostname
 
-echo
-echo "2.OPERATING SYSTEM"
-grep PRETTY_NAME /etc/os-release | cut -d '"' -f 2
+echo ""
+echo "Current Date:"
+date
 
-echo
-echo "3.SERVER UPTIME"
-uptime -p
-
-echo
-echo "4.CPU LOAD"
+echo ""
+echo "Uptime:"
 uptime
 
-echo
-echo "5. MEMORY UTILIZATION"
+echo ""
+echo "Memory Usage:"
 free -h
 
-echo
-echo "6. DISK UTILIZATION"
+echo ""
+echo "Disk Usage:"
 df -h /
 
-echo
-echo "7.INODE UTILIZATION"
-df -i /
+echo ""
+echo "Top 5 Memory Consuming Processes:"
+ps aux --sort=-%mem | head -n 6
 
-echo
-echo "=========================================="
-echo "       HEALTH CHECK COMPLETED       "
-echo "=========================================="
+echo ""
+echo "Nginx Service Status:"
+systemctl is-active nginx
+
+echo ""
+echo "================================"
+echo "      REPORT COMPLETED"
+echo "================================"
