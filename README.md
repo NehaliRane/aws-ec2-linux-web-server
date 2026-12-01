@@ -1,124 +1,134 @@
-# AWS EC2 Linux Web Server Administration
-
-A hands-on Linux System Administration project focused on provisioning, configuring, securing, monitoring, and troubleshooting an Ubuntu web server hosted on AWS EC2.
+# AWS EC2 Linux Web Server Deployment
 
 ## Project Overview
 
-This project demonstrates practical Linux server administration and AWS infrastructure fundamentals through the deployment and management of an Ubuntu-based web server using Nginx.
+A hands-on cloud infrastructure and Linux system administration project involving deployment, configuration, security, and monitoring of an Ubuntu Linux web server hosted on Amazon EC2.
 
-The implementation covers remote server administration, web server configuration, security practices, service management, monitoring, and troubleshooting.
+The project demonstrates practical experience with remote Linux administration, Nginx web hosting, AWS Security Groups, systemd service management, Bash scripting, and basic server health checks.
 
-**Project status:** In Progress
+**Project status:** Core deployment and monitoring implemented and validated.
 
-## Objectives
+## Technologies Used
 
-- Understand AWS EC2 instance provisioning.
-- Configure secure SSH access to a Linux server.
-- Install and configure Nginx.
-- Configure network access using AWS Security Groups.
-- Manage Linux services using systemctl.
-- Monitor CPU, memory, disk and filesystem utilisation.
-- Analyse system and application logs.
-- Perform basic Linux server troubleshooting.
+- Amazon Web Services (AWS)
+- Amazon EC2
+- Ubuntu Linux 26.04.1 LTS
+- Nginx
+- Bash scripting
+- SSH key-based authentication
+- AWS Security Groups
+- HTML and CSS
+- Git and GitHub
 
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| AWS EC2 | Virtual Linux server |
-| Ubuntu Server | Operating system |
-| Nginx | Web server |
-| SSH | Remote administration |
-| Bash | Automation |
-| Git and GitHub | Version control and documentation |
-
-## Proposed Architecture
+## Architecture
 
 ```text
              Internet
                  |
-                 v
-          Web Browser
+          +------+------+
+          |             |
+       HTTP :80      SSH :22
+          |        Restricted IP
+          |             |
+          +------+------+
                  |
-                 v
-        AWS Security Group
+          AWS Security Group
                  |
-                 v
-          AWS EC2 Instance
+           AWS EC2 Instance
                  |
-          Ubuntu Server
+           Ubuntu Linux
                  |
           +------+------+
           |             |
-        Nginx          SSH
-          |             |
-     Web Content   Administration
-          |
-      Monitoring
+        Nginx       Bash Health
+          |          Check Script
+     Custom Website   |
+                  System Metrics
 ```
 
-## Project Implementation
+## Implementation
 
-The project will be completed in the following stages:
+### 1. EC2 Provisioning
+- Launched an Ubuntu Linux EC2 instance in the AWS Mumbai region.
+- Connected to the instance using an SSH key pair.
 
-- [ ] Stage 1: AWS account and EC2 preparation
-- [ ] Stage 2: Launch Ubuntu EC2 instance
-- [ ] Stage 3: Configure secure SSH connectivity
-- [ ] Stage 4: Install and configure Nginx
-- [ ] Stage 5: Configure network security
-- [ ] Stage 6: Verify web server availability
-- [ ] Stage 7: Create Bash server health-check scripts
-- [ ] Stage 8: Monitor Linux services and system resources
-- [ ] Stage 9: Perform troubleshooting exercises
-- [ ] Stage 10: Document implementation and test results
+### 2. Secure Remote Administration
+- Established SSH connectivity using key-based authentication.
+- Restricted inbound SSH access to a specific trusted IP address.
 
-## Linux Commands and Administration
+### 3. Network Security
+Configured the EC2 Security Group with:
+- SSH (TCP 22): restricted source IP.
+- HTTP (TCP 80): public web access.
+- No unnecessary inbound HTTPS rule was retained.
 
-The project will include practical use of:
+### 4. Web Server Deployment
+- Installed Nginx using the Ubuntu package manager.
+- Started and enabled Nginx using systemd.
+- Published a custom HTML landing page.
 
-- `df -h` — Filesystem disk utilisation
-- `df -i` — Inode utilisation
-- `free -m` — Memory utilisation
-- `du` — Directory disk usage
-- `systemctl` — Service management
-- `journalctl` — System log investigation
-- `ps` and `top` — Process monitoring
-- `ss` — Network socket inspection
+### 5. Bash Server Health Monitoring
+Created an executable Bash script to report:
+- Hostname
+- Current date
+- Server uptime
+- Memory usage
+- Root filesystem disk usage
+- Top five memory-consuming processes
+- Nginx service status
 
-## Security Considerations
-
-- Use SSH key-based authentication.
-- Restrict SSH access to trusted IP addresses.
-- Allow only required inbound ports.
-- Avoid exposing unnecessary services.
-- Never commit private keys, passwords or AWS credentials to GitHub.
+### 6. Validation and Testing
+The following checks were successfully performed:
+- Opened the custom website through the EC2 public IPv4 address.
+- Ran `curl -I http://localhost` and received **HTTP 200 OK**.
+- Ran `sudo nginx -t`; Nginx configuration syntax and test passed.
+- Reviewed Nginx access logs.
+- Executed the Bash health-check script and confirmed that it reported Nginx as **active**.
 
 ## Repository Structure
 
 ```text
 aws-ec2-linux-web-server/
 ├── README.md
-├── architecture/
-├── docs/
-├── scripts/
-├── screenshots/
-└── cleanup.md
+├── index.html
+└── scripts/
+    └── server-health-check.sh
 ```
 
-## Testing and Evidence
+## Useful Linux Commands Practised
 
-Implementation screenshots, configuration details, test results, and troubleshooting notes will be added as each stage is completed.
+| Command | Purpose |
+|---|---|
+| `free -h` | View memory usage |
+| `df -h /` | View root filesystem usage |
+| `uptime` | View uptime and load averages |
+| `ps aux` | Inspect running processes |
+| `systemctl` | Manage and inspect services |
+| `journalctl` | Inspect system logs |
+| `curl -I` | Verify HTTP response headers |
+| `nginx -t` | Validate Nginx configuration |
+
+## Security Notes
+
+- SSH access is restricted to a trusted source IP.
+- Only the required inbound HTTP port is publicly accessible.
+- Private SSH keys, passwords, and AWS credentials must never be committed to this repository.
 
 ## Cost and Cleanup
 
-AWS resources will be checked for potential charges before deployment. Resources created for testing will be stopped or terminated when no longer required, as appropriate.
+The EC2 instance and associated AWS resources may incur charges while running. Stop or terminate resources when they are no longer required, and check for remaining EBS volumes, snapshots, and Elastic IP addresses.
+
+## Learning Outcomes
+
+Practical experience in:
+- Provisioning and accessing Linux servers on AWS EC2.
+- Configuring network access with Security Groups.
+- Installing and managing Nginx with systemd.
+- Hosting a custom web page.
+- Writing and executing Bash-based health checks.
+- Validating services and reviewing web server logs.
 
 ## Author
 
-**Nehali Rane**
-
+**Nehali Rane**  
 GitHub: [NehaliRane](https://github.com/NehaliRane)
-
----
-
-This repository is a practical learning and portfolio project demonstrating Linux System Administration and AWS infrastructure skills.
