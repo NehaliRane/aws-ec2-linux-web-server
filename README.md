@@ -132,3 +132,14 @@ Practical experience in:
 
 **Nehali Rane**  
 GitHub: [NehaliRane](https://github.com/NehaliRane)
+
+## Project Screenshots
+
+### 1. Live EC2 Website
+![Live EC2 Website](Screenshot%202026-12-01%20105546.png)
+
+### 2. Nginx Service Status
+![Nginx Service Running](Screenshot%202026-12-01%20105700.png)
+
+### 3. Bash Server Health Monitoring
+![Server Health Monitoring Output](Screenshot%202026-12-01%20105815.png)
